@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knitting Pattern Maker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Loading splash (hidden once symbols are fetched) -->
+<div id="loadingOverlay">Loading symbols…</div>
+
+<header>
+  <h1>Knitting Pattern Maker</h1>
+  <div class="header-sep"></div>
+  <div class="header-controls">
+    <label>Cols <input type="number" id="colInput" value="24" min="2" max="100"></label>
+    <label>Rows <input type="number" id="rowInput" value="20" min="2" max="100"></label>
+    <button class="btn" onclick="resizeGrid()">Apply Size</button>
+    <div class="header-sep"></div>
+    <button class="btn btn-select" id="selectModeBtn" onclick="toggleSelectMode()">&#9638; Select</button>
+    <div class="header-sep"></div>
+    <button class="btn btn-accent" onclick="exportPNG()">Export PNG</button>
+    <button class="btn btn-danger" onclick="clearGrid()">Clear</button>
+  </div>
+</header>
+
+<div class="workspace">
+
+  <aside class="library">
+    <div class="library-inner">
+      <h2>Symbol Library</h2>
+
+      <div class="lib-section">
+        <div class="sym-grid">
+          <div class="sym-item selected" data-mode="erase" onclick="selectItem(this)">
+            <div class="erase-icon">&#9003;</div>
+            <span class="sym-label">Erase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lib-section">
+        <div class="lib-section-title">Basic Stitches</div>
+        <div class="sym-grid" id="basicGrid"></div>
+      </div>
+
+      <div class="lib-section">
+        <div class="lib-section-title">Increases &amp; Decreases</div>
+        <div class="sym-grid" id="decGrid"></div>
+      </div>
+
+      <div class="lib-section">
+        <div class="lib-section-title">Cables</div>
+        <div class="sym-grid" id="cableGrid"></div>
+      </div>
+
+      <div class="lib-section">
+        <div class="lib-section-title">Fill Colors</div>
+        <div class="color-grid" id="colorGrid"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="grid-area" id="gridArea"></main>
+</div>
+
+
+
+<div class="hint" id="hint">
+  <span id="hintText">Click to place &nbsp;&#x2022;&nbsp; Drag to paint &nbsp;&#x2022;&nbsp; Right-click to erase &nbsp;&#x2022;&nbsp; <kbd>S</kbd> to select</span>
+  <button class="hint-close" onclick="dismissHint()" title="Dismiss">&#x2715;</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
